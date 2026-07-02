@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ team.name }} - 球队详情</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">⚽ 足球俱乐部排行</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/rank">排行榜</a></li>
+                </ul>
+                <div class="d-flex">
+                    <input id="search-input" type="text" class="form-control me-2" placeholder="搜索球队..." autocomplete="off">
+                    <div id="search-results" class="dropdown-menu position-absolute right-0 mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <a href="/rank" class="btn btn-secondary mb-4">← 返回排行榜</a>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center">
+                        <img src="{{ team.crest }}" alt="{{ team.name }}" class="team-crest-lg">
+                    </div>
+                    <div class="col-md-9">
+                        <h1 class="display-3">{{ team.name }}</h1>
+                        <p class="lead text-muted">{{ team.english_name }}</p>
+                        <div class="d-flex gap-3 mt-3">
+                            <span class="badge bg-primary text-lg">{{ league_name }}</span>
+                            <span class="badge bg-secondary text-lg">成立于 {{ team.founded }} 年</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h2>📊 实力数据</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="font-weight-bold">综合实力评分</span>
+                                <span class="font-weight-bold text-success">{{ team.power_rating }}/100</span>
+                            </div>
+                            <div class="progress" style="height: 30px;">
+                                <div class="progress-bar bg-success" style="width: {{ team.power_rating }}%">
+                                    {{ team.power_rating }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="font-weight-bold">历史荣誉总分</span>
+                                <span class="font-weight-bold text-warning">{{ team.honor_score }}</span>
+                            </div>
+                            <div class="progress" style="height: 30px;">
+                                <div class="progress-bar bg-warning" style="width: {{ (team.honor_score/80)*100 }}%">
+                                    {{ team.honor_score }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-warning text-white">
+                        <h2>🏆 核心荣誉</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>🇪🇺 欧冠冠军</span>
+                                <span class="badge bg-primary rounded-pill">{{ team.honors.champions_league }}</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>🏅 联赛冠军</span>
+                                <span class="badge bg-success rounded-pill">{{ team.honors.league }}</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>🏆 国内杯赛冠军</span>
+                                <span class="badge bg-info rounded-pill">{{ team.honors.domestic_cup }}</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>🇪🇺 欧联杯冠军</span>
+                                <span class="badge bg-secondary rounded-pill">{{ team.honors.europa_league }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h2>📝 球队简介</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">{{ team.description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-8">
+        <p>© 2026 足球五大联赛俱乐部实力排行 | 数据仅供参考</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
